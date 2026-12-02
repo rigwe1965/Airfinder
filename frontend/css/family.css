@@ -1,0 +1,169 @@
+/* Airfinder in the Facyke family look. Loaded LAST on every page, after main/search/components/admin.css.
+   Plain paper, dark ink, Airfinder's own green as the one product colour; no gradients, glow or lift effects.
+   The font is self-hosted (no request to Google). Only appearance changes here: no class used by the JS is renamed. */
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/fonts/SchibstedGrotesk-latin-wght.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --green: #407E3C;
+  --green-dark: #2d5c29;
+  --green-light: #5a9e56;
+  --green-pale: #E9F2E7;
+  --gray-50: #F3F4F6;
+  --gray-100: #ECEEF2;
+  --gray-200: #D7DBE2;
+  --gray-400: #66738A;
+  --gray-600: #4E5B72;
+  --gray-800: #0F1B2D;
+  --ink: #0F1B2D;
+  --blue: #2B4ACB;
+  --shadow-sm: none;
+  --shadow: 0 6px 20px rgba(15, 27, 45, .10);
+  --shadow-lg: 0 10px 30px rgba(15, 27, 45, .14);
+  --radius: 10px;
+  --radius-sm: 7px;
+  --radius-lg: 12px;
+  --font: "Schibsted Grotesk", ui-sans-serif, system-ui, "Segoe UI", -apple-system, sans-serif;
+}
+
+body { background: var(--gray-50); color: var(--ink); }
+h1, h2, h3, h4 { letter-spacing: -.02em; }
+h1 { font-weight: 780; }
+
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.form-control:focus-visible { outline: none; }
+
+/* ---- Buttons: solid, flat, no lift ---- */
+.btn { transition: background .15s, border-color .15s, color .15s; }
+.btn-primary, .btn-primary:hover, .btn-secondary, .btn-secondary:hover, .btn-danger, .btn-danger:hover { box-shadow: none; transform: none; }
+.btn-primary:hover { background: var(--green-dark); }
+.btn-secondary { border-color: var(--green); }
+.btn:active { transform: none !important; }
+
+/* ---- Labels in sentence case (they were all caps) ---- */
+.form-label, .search-field-label, .filter-group-title, .mc-leg-num, .stat-label, .revenue-label,
+.admin-nav-section, .footer-title, th, .next-trip-label {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.form-label { font-size: 14px; color: var(--gray-600); }
+.search-field-label { font-size: 13px; font-weight: 650; color: var(--gray-600); }
+.filter-group-title { font-size: 14px; color: var(--ink); }
+.stat-label, .revenue-label { font-size: 14px; font-weight: 600; color: var(--gray-600); }
+th { font-size: 13px; font-weight: 650; color: var(--gray-600); }
+.admin-nav-section { font-size: 12px; font-weight: 650; }
+
+.form-control { border-width: 1px; }
+.form-control:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(64, 126, 60, .16); }
+
+/* ---- Cards and panels: one border, no hover lift ---- */
+.card, .card:hover { box-shadow: none; transform: none; }
+.route-card:hover, .flight-card:hover { transform: none; box-shadow: none; border-color: var(--green); }
+
+/* Stat cards: the coloured left edges carried no meaning; one quiet style */
+.stat-card.green, .stat-card.amber, .stat-card.blue, .stat-card.red { border-left: 1px solid var(--gray-200); }
+.stat-card { border-radius: var(--radius); }
+.stat-value { font-weight: 780; letter-spacing: -.02em; }
+.stat-icon { color: var(--gray-400); }
+
+/* ---- Navbar ---- */
+.navbar { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; border-bottom: 1px solid var(--gray-200); }
+.navbar-brand { font-weight: 800; letter-spacing: -.03em; }
+.navbar-link { color: var(--gray-600); }
+.navbar-link:hover { background: var(--gray-100); color: var(--ink); }
+
+/* ---- Home: a plain paper hero, ink headline, the search in front ---- */
+.hero { background: #fff; color: var(--ink); border-bottom: 1px solid var(--gray-200); padding: 64px 0 48px; }
+.hero::before, .hero::after { display: none; }
+.hero-eyebrow { background: none; border: none; padding: 0; backdrop-filter: none; color: var(--gray-600); font-weight: 600; font-size: 14px; }
+.hero-eyebrow::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.04; max-width: 16ch; }
+.hero h1 em { font-style: normal; color: inherit; }
+.hero-sub { opacity: 1; color: var(--gray-600); max-width: 60ch; }
+.hero-sub strong { color: var(--ink); }
+
+.hero-stats { background: none; border: none; border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); border-radius: 0; }
+.hero-stats-item { align-items: flex-start; padding: 14px 18px 14px 0; border-right: none; }
+.hero-stats-item + .hero-stats-item { padding-left: 18px; border-left: 1px solid var(--gray-200); }
+.hero-stats-value { color: var(--ink); font-weight: 780; letter-spacing: -.02em; }
+.hero-stats-label { color: var(--gray-600); opacity: 1; font-size: 13px; }
+@media (max-width: 580px) {
+  .hero-stats-item + .hero-stats-item { border-left: none; padding-left: 0; }
+  .hero-stats-item:nth-child(even) { padding-left: 18px; border-left: 1px solid var(--gray-200); }
+  .hero-stats-item:nth-child(3), .hero-stats-item:nth-child(4) { border-top: 1px solid var(--gray-200); }
+}
+
+.ai-search-bar { background: #fff; border: 1.5px solid var(--ink); backdrop-filter: none; color: var(--ink); }
+.ai-search-bar:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px rgba(64, 126, 60, .16); }
+.ai-search-bar input { color: var(--ink); min-width: 0; }
+.ai-search-bar input::placeholder { color: var(--gray-400); }
+.ai-badge { background: var(--green-pale); color: var(--green-dark); }
+.ai-divider { color: var(--gray-400); }
+.ai-divider::before, .ai-divider::after { background: var(--gray-200); }
+
+.search-form { box-shadow: none; border: 1px solid var(--gray-200); border-top: 3px solid var(--green); }
+.search-tab { color: var(--gray-600); }
+.search-tab.active { color: var(--ink); border-bottom-color: var(--green); }
+
+/* Popular routes: whole rows, no single card left alone on a second row */
+.featured-grid { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) { .featured-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .featured-grid { grid-template-columns: 1fr; } }
+.route-price { font-weight: 780; }
+
+.transparency-section { background: #fff; border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); }
+.earn-card { border-color: var(--gray-200); background: var(--gray-50); }
+
+.footer { background: var(--ink); color: #A9B4C7; }
+.footer-links a { color: #A9B4C7; }
+.footer-bottom { border-top-color: #26324B; }
+
+/* ---- Results ---- */
+.airline-logo { background: var(--green-pale); border-color: transparent; }
+.true-cost-total { font-weight: 780; }
+.flight-time-val { font-weight: 750; }
+
+/* ---- Auth pages: paper, not a green gradient ---- */
+.auth-page { background: var(--gray-50); }
+.auth-card { box-shadow: none; border: 1px solid var(--gray-200); border-top: 3px solid var(--green); }
+.auth-logo-text { font-weight: 800; letter-spacing: -.03em; }
+.auth-sub { color: var(--gray-600); }
+
+/* ---- Customer account ---- */
+.next-trip-card { background: var(--green-dark); border-radius: var(--radius); }
+.next-trip-label { font-size: 13px; opacity: .85; }
+/* The button carries the class itself, so the old ".next-trip-cta .btn" rule never matched and it showed green on green. */
+.btn.next-trip-cta { background: #fff; color: var(--green-dark); border: 1.5px solid #fff; }
+.btn.next-trip-cta:hover { background: var(--green-pale); text-decoration: none; }
+.account-avatar { background: var(--ink); }
+.account-nav a.active { background: var(--gray-100); color: var(--ink); box-shadow: inset 3px 0 0 var(--green); }
+.account-nav a:hover { background: var(--gray-100); color: var(--ink); }
+
+/* ---- Booking flow ---- */
+.step.active .step-num { background: var(--ink); }
+.step.active .step-label { color: var(--ink); }
+.price-summary-card { border-top: 3px solid var(--green); }
+
+/* ---- Staff portal ---- */
+.admin-sidebar { background: var(--ink); }
+.admin-sidebar-logo, .admin-sidebar-footer { border-color: #26324B; }
+.admin-logo-text { color: #fff; font-weight: 800; letter-spacing: -.03em; }
+.admin-logo-sub, .admin-nav-section, .admin-user-role { color: #8C98AE; }
+.admin-nav-link { color: #C9D2E1; }
+.admin-nav-link:hover { background: #18253B; }
+.admin-nav-link.active { background: #18253B; color: #fff; border-left-color: var(--green-light); }
+.admin-topbar { box-shadow: none; }
+.admin-body { background: var(--gray-50); }
+.page-btn.active { background: var(--ink); border-color: var(--ink); }
+.force-change-wrapper { background: var(--gray-50); }
+.force-change-card { box-shadow: none; border: 1px solid var(--gray-200); border-top: 3px solid var(--green); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+@media (max-width: 768px) { .hero { padding: 36px 0 32px; } }
