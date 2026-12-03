@@ -99,12 +99,9 @@ def parse_natural_language(query: str) -> dict:
             break
 
     # Budget
-    budget_match = re.search(r'(?:under|below|max|budget)\s*[\$£₦]?\s*([\d,]+)', q)
+    budget_match = re.search(r'(?:under|below|max|budget)\s*[\$£€]?\s*([\d,]+)', q)
     if budget_match:
         amount = int(budget_match.group(1).replace(',', ''))
-        # Naira to USD rough conversion
-        if '₦' in query or 'naira' in q or amount > 100000:
-            amount = round(amount / 1500)
         result['budget_max_usd'] = amount
 
     return result
