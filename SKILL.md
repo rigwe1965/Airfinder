@@ -1285,10 +1285,9 @@ def parse_natural_language(query: str) -> dict:
     if pax_match: result['passengers'] = min(int(pax_match.group(1)), 9)
     for keyword, cabin in CABIN_KEYWORDS.items():
         if keyword in q: result['cabin'] = cabin; break
-    budget_match = re.search(r'(?:under|below|max|budget)\s*[\$£₦]?\s*([\d,]+)', q)
+    budget_match = re.search(r'(?:under|below|max|budget)\s*[\$£€]?\s*([\d,]+)', q)
     if budget_match:
         amount = int(budget_match.group(1).replace(',', ''))
-        if '₦' in query or 'naira' in q or amount > 100000: amount = round(amount / 1500)
         result['budget_max_usd'] = amount
     return result
 
@@ -3032,7 +3031,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
       <div class="card card-body">
         <h4>🤖 AI Smart Search</h4>
-        <p class="text-sm text-gray mt-1">Type naturally: "business class Abuja to Dubai next month under ₦800k" — our AI understands you and finds the best matches instantly.</p>
+        <p class="text-sm text-gray mt-1">Type naturally: "business class Abuja to Dubai next month under 800 euro" — our AI understands you and finds the best matches instantly.</p>
       </div>
       <div class="card card-body">
         <h4>🌍 Africa Route Intelligence</h4>
