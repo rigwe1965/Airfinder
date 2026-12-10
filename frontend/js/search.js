@@ -52,12 +52,12 @@ const Search = {
 
   renderFlightCard(flight) {
     const p = flight.pricing;
-    const isAfrica = flight.is_africa_route;
+    const isDirect = flight.stops === 0;
     const pred = flight.price_prediction;
     const co2 = flight.co2_kg_per_pax;
 
-    const africaBadge = isAfrica
-      ? `<span class="africa-badge">✈ Direct</span>`
+    const directBadge = isDirect
+      ? `<span class="direct-badge">✈ Direct</span>`
       : '';
 
     const predBadge = pred && pred.label !== 'Departed'
@@ -88,7 +88,7 @@ const Search = {
     `).join('');
 
     return `
-      <div class="flight-card ${isAfrica ? 'africa-direct' : ''}" data-flight-id="${flight.id}" data-dep-hour="${parseInt(flight.departure_time)}" data-duration="${flight.duration_hours}" data-airline="${flight.airline}" data-co2="${co2 || 9999}">
+      <div class="flight-card ${isDirect ? 'direct' : ''}" data-flight-id="${flight.id}" data-dep-hour="${parseInt(flight.departure_time)}" data-duration="${flight.duration_hours}" data-airline="${flight.airline}" data-co2="${co2 || 9999}">
         <div class="flight-card-header">
           <div class="flight-airline">
             <div class="airline-logo">${flight.airline_code}</div>
@@ -117,7 +117,7 @@ const Search = {
             </div>
           </div>
           <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
-            ${africaBadge}
+            ${directBadge}
             ${predBadge}
             <div class="text-sm text-gray">${flight.available_seats} seats left</div>
           </div>

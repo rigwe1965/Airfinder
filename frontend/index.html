@@ -66,6 +66,7 @@
       <span class="ai-badge">AI</span>
       <button class="btn btn-primary btn-sm" id="aiSearchBtn">Search</button>
     </div>
+    <p id="aiHint" class="hidden" role="status" aria-live="polite" style="margin:8px 0 0;padding:8px 12px;background:#fff7e6;border:1px solid #f5d48a;border-radius:8px;color:#6b4e00;font-size:14px;"></p>
 
     <div class="ai-divider">or search manually</div>
 
@@ -154,7 +155,7 @@
         Refresh
       </button>
     </div>
-    <p class="text-gray mb-3" id="featuredSubtitle">Top picks for African travelers — loading live prices…</p>
+    <p class="text-gray mb-3" id="featuredSubtitle">Popular routes worldwide — loading live prices…</p>
     <div class="featured-grid" id="featuredGrid">
       <div class="spinner" style="margin:20px auto;"></div>
     </div>
@@ -265,14 +266,14 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#407E3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         </div>
         <h4>AI Smart Search</h4>
-        <p class="text-sm text-gray mt-1">Type naturally: "business class Abuja to Dubai next month under €800" — our AI understands you and finds the best matches instantly.</p>
+        <p class="text-sm text-gray mt-1">Type naturally: "2 business class seats Frankfurt to Dubai next month under €2000" — our AI understands you and finds the best matches instantly.</p>
       </div>
       <div class="card card-body">
         <div style="width:40px;height:40px;background:var(--green-pale);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#407E3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         </div>
-        <h4>Africa Route Intelligence</h4>
-        <p class="text-sm text-gray mt-1">African routes are underserved on global platforms. We prioritize direct African carrier flights and highlight connection savings.</p>
+        <h4>Global Route Coverage</h4>
+        <p class="text-sm text-gray mt-1">Around 190 airports on six continents, from major hubs to regional airports, with the airlines that really fly there. Direct flights and connection savings are highlighted on every route.</p>
       </div>
       <div class="card card-body">
         <div style="width:40px;height:40px;background:var(--green-pale);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
@@ -342,20 +343,20 @@
         <div class="demo-form-grid">
           <div>
             <label style="font-size:12px;font-weight:600;color:#4b5563;display:block;margin-bottom:4px;">Full Name *</label>
-            <input required type="text" id="demo-name" placeholder="Emeka Okafor" style="width:100%;padding:9px 12px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;outline:none;">
+            <input required type="text" id="demo-name" placeholder="Alex Morgan" style="width:100%;padding:9px 12px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;outline:none;">
           </div>
           <div>
             <label style="font-size:12px;font-weight:600;color:#4b5563;display:block;margin-bottom:4px;">Company *</label>
-            <input required type="text" id="demo-company" placeholder="Zenith Bank PLC" style="width:100%;padding:9px 12px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;outline:none;">
+            <input required type="text" id="demo-company" placeholder="Your company" style="width:100%;padding:9px 12px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;outline:none;">
           </div>
         </div>
         <div style="margin-bottom:12px;">
           <label style="font-size:12px;font-weight:600;color:#4b5563;display:block;margin-bottom:4px;">Work Email *</label>
-          <input required type="email" id="demo-email" placeholder="emeka@yourcompany.com" style="width:100%;padding:9px 12px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;outline:none;">
+          <input required type="email" id="demo-email" placeholder="alex@yourcompany.com" style="width:100%;padding:9px 12px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;outline:none;">
         </div>
         <div style="margin-bottom:12px;">
           <label style="font-size:12px;font-weight:600;color:#4b5563;display:block;margin-bottom:4px;">Phone / WhatsApp</label>
-          <input type="tel" id="demo-phone" placeholder="+234 801 234 5678" style="width:100%;padding:9px 12px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;outline:none;">
+          <input type="tel" id="demo-phone" placeholder="+49 231 1234567" style="width:100%;padding:9px 12px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;outline:none;">
         </div>
         <div style="margin-bottom:20px;">
           <label style="font-size:12px;font-weight:600;color:#4b5563;display:block;margin-bottom:4px;">What are you looking to solve?</label>

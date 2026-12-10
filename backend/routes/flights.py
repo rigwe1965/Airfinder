@@ -2,7 +2,7 @@ import re
 from datetime import datetime, timedelta
 from flask import Blueprint, request, jsonify
 from backend.services.mock_flights import search_flights, get_featured_routes, get_airports, get_cheapest_price
-from backend.services.ai_search import parse_natural_language
+from backend.services.ai_search import parse_natural_language, understood_places
 from backend.services.quotes import attach_quotes
 from backend.services.pricing import calculate_total, BAGGAGE_FEES, SEAT_FEES
 from backend.extensions import limiter
@@ -54,10 +54,15 @@ def ai_search():
     parsed = parse_natural_language(query)
 
     if not parsed['origin'] or not parsed['destination']:
+        found = understood_places(query)
+        if found:
+            hint = f'I understood {found[0]}, but need both where you fly from and where to.'
+        else:
+            hint = 'I could not find a city or airport I know.'
         return jsonify({
             'parsed': parsed,
             'results': [],
-            'suggestion': 'Could not identify origin or destination. Try: "flight from Lagos to London next month"'
+            'suggestion': hint + ' Try: "flight from Frankfurt to New York next month" or "2 seats Berlin to Barcelona on 14 March".'
         })
 
     results = attach_quotes(search_flights(

@@ -6,7 +6,7 @@ description: Reproduce the complete Airfinder travel booking system from scratch
 # Airfinder — Full System Rebuild
 
 ## What This Builds
-Full-stack travel booking platform. Flask backend, SQLite DB, JWT auth, RBAC, vanilla JS frontend. Mock flight data (Africa-focused). True Cost Engine, AI search, multi-city booking, admin CRM.
+Full-stack travel booking platform. Flask backend, SQLite DB, JWT auth, RBAC, vanilla JS frontend. Mock flight data (global: about 190 airports on six continents). True Cost Engine, AI search, multi-city booking, admin CRM.
 
 ## Client Quick Start
 ```

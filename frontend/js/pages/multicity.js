@@ -70,9 +70,9 @@ function renderLegPanels() {
 
 function renderMcFlightCard(flight, legNum) {
   const p = flight.pricing;
-  const isAfrica = flight.is_africa_route;
+  const isDirect = flight.stops === 0;
   return `
-    <div class="flight-card ${isAfrica ? 'africa-direct' : ''}" id="mc-card-${legNum}-${flight.id}" style="margin-bottom:10px;">
+    <div class="flight-card ${isDirect ? 'direct' : ''}" id="mc-card-${legNum}-${flight.id}" style="margin-bottom:10px;">
       <div class="flight-card-header">
         <div class="flight-airline">
           <div class="airline-logo">${flight.airline_code}</div>
@@ -97,7 +97,7 @@ function renderMcFlightCard(flight, legNum) {
           </div>
         </div>
         <div style="text-align:right;">
-          ${isAfrica ? '<span class="africa-badge">✈ Direct</span>' : ''}
+          ${isDirect ? '<span class="direct-badge">✈ Direct</span>' : ''}
           <div class="text-sm text-gray">${flight.available_seats} seats</div>
         </div>
       </div>

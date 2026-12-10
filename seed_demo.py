@@ -23,24 +23,26 @@ DEMO_USERS = [
     {'first_name': 'Ifeanyi',   'last_name': 'Chukwu',   'email': 'ifeanyi.chukwu@mtn.com.ng',        'phone': '+2348001234567'},
 ]
 
-ROUTES = [
-    {'o': 'LOS', 'd': 'LHR', 'airlines': ['British Airways', 'Air Peace', 'Virgin Atlantic'],   'eco': (750,1100),  'biz': (3200,5500)},
-    {'o': 'ABV', 'd': 'DXB', 'airlines': ['Emirates', 'Air Peace', 'Turkish Airlines'],         'eco': (480,780),   'biz': (1800,3200)},
-    {'o': 'LOS', 'd': 'JFK', 'airlines': ['United Airlines', 'Delta', 'Air France'],            'eco': (820,1250),  'biz': (4000,6500)},
-    {'o': 'LOS', 'd': 'CDG', 'airlines': ['Air France', 'British Airways', 'KLM'],              'eco': (680,980),   'biz': (2800,4500)},
-    {'o': 'ABV', 'd': 'LHR', 'airlines': ['British Airways', 'Ethiopian Airlines'],             'eco': (700,1050),  'biz': (3000,5000)},
-    {'o': 'LOS', 'd': 'AMS', 'airlines': ['KLM', 'Air France'],                                'eco': (650,950),   'biz': (2600,4200)},
-    {'o': 'LOS', 'd': 'IAH', 'airlines': ['United Airlines', 'British Airways'],                'eco': (900,1350),  'biz': (4500,7000)},
-    {'o': 'ABV', 'd': 'CDG', 'airlines': ['Air France', 'Turkish Airlines'],                   'eco': (600,900),   'biz': (2400,4000)},
-    {'o': 'LOS', 'd': 'DXB', 'airlines': ['Emirates', 'Qatar Airways'],                        'eco': (520,820),   'biz': (2000,3500)},
-    {'o': 'LOS', 'd': 'YYZ', 'airlines': ['Air Canada', 'British Airways'],                    'eco': (870,1300),  'biz': (3800,6000)},
+ROUTES = [  # a global mix, Europe first (the sample customers keep their accounts: the demo's login card names one)
+    {'o': 'FRA', 'd': 'JFK', 'airlines': ['Lufthansa', 'United Airlines', 'Delta'],              'eco': (450,1100),  'biz': (2800,5200)},
+    {'o': 'DUS', 'd': 'BCN', 'airlines': ['Eurowings', 'Iberia', 'Lufthansa'],                   'eco': (110,295),   'biz': (450,900)},
+    {'o': 'MUC', 'd': 'SIN', 'airlines': ['Singapore Airlines', 'Lufthansa', 'Qatar Airways'],   'eco': (550,1200),  'biz': (3200,5800)},
+    {'o': 'LHR', 'd': 'DXB', 'airlines': ['Emirates', 'British Airways'],                        'eco': (340,720),   'biz': (1800,3200)},
+    {'o': 'CDG', 'd': 'NRT', 'airlines': ['Air France', 'Japan Airlines', 'ANA'],                'eco': (650,1250),  'biz': (3500,6500)},
+    {'o': 'AMS', 'd': 'GRU', 'airlines': ['KLM', 'LATAM Airlines'],                              'eco': (600,1150),  'biz': (3000,5500)},
+    {'o': 'LOS', 'd': 'LHR', 'airlines': ['British Airways', 'Virgin Atlantic'],                 'eco': (550,1100),  'biz': (3200,5500)},
+    {'o': 'JFK', 'd': 'LHR', 'airlines': ['British Airways', 'Delta', 'Virgin Atlantic'],        'eco': (430,1050),  'biz': (2600,5000)},
+    {'o': 'BER', 'd': 'IST', 'airlines': ['Turkish Airlines', 'Lufthansa'],                      'eco': (130,320),   'biz': (600,1200)},
+    {'o': 'DXB', 'd': 'BOM', 'airlines': ['Emirates', 'Air India', 'IndiGo'],                    'eco': (160,380),   'biz': (800,1600)},
 ]
 
 IATA_PREFIX = {
     'British Airways': 'BA', 'Air Peace': 'P4', 'Virgin Atlantic': 'VS',
     'Emirates': 'EK', 'Turkish Airlines': 'TK', 'United Airlines': 'UA',
     'Delta': 'DL', 'Air France': 'AF', 'KLM': 'KL', 'Ethiopian Airlines': 'ET',
-    'Qatar Airways': 'QR', 'Air Canada': 'AC',
+    'Qatar Airways': 'QR', 'Air Canada': 'AC', 'Lufthansa': 'LH', 'Eurowings': 'EW',
+    'Iberia': 'IB', 'Singapore Airlines': 'SQ', 'Japan Airlines': 'JL', 'ANA': 'NH',
+    'LATAM Airlines': 'LA', 'Air India': 'AI', 'IndiGo': '6E',
 }
 
 MARKUP_PCT = 0.08

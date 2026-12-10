@@ -158,6 +158,7 @@ AIRPORTS = {
     'FRA': {'name': 'Frankfurt Airport', 'city': 'Frankfurt', 'country': 'Germany', 'region': 'europe', 'lat': 50.0379, 'lon': 8.5622},
     'MUC': {'name': 'Munich Airport', 'city': 'Munich', 'country': 'Germany', 'region': 'europe', 'lat': 48.3537, 'lon': 11.7750},
     'DUS': {'name': 'Düsseldorf Airport', 'city': 'Düsseldorf', 'country': 'Germany', 'region': 'europe', 'lat': 51.2895, 'lon': 6.7668},
+    'DTM': {'name': 'Dortmund Airport', 'city': 'Dortmund', 'country': 'Germany', 'region': 'europe', 'lat': 51.5183, 'lon': 7.6122},
     'BER': {'name': 'Berlin Brandenburg Airport', 'city': 'Berlin', 'country': 'Germany', 'region': 'europe', 'lat': 52.3667, 'lon': 13.5033},
     'HAM': {'name': 'Hamburg Airport', 'city': 'Hamburg', 'country': 'Germany', 'region': 'europe', 'lat': 53.6304, 'lon': 9.9882},
     'STR': {'name': 'Stuttgart Airport', 'city': 'Stuttgart', 'country': 'Germany', 'region': 'europe', 'lat': 48.6899, 'lon': 9.2220},
@@ -515,6 +516,12 @@ BASE_PRICES = {
     ('DUS', 'CDG'): (90, 245),
     ('DUS', 'AMS'): (70, 200),
     ('DUS', 'BCN'): (110, 295),
+    ('DTM', 'BCN'): (60, 230),
+    ('DTM', 'PMI'): (60, 240),
+    ('DTM', 'LIS'): (80, 280),
+    ('DTM', 'BUD'): (40, 180),
+    ('DTM', 'KRK'): (40, 170),
+    ('DTM', 'LHR'): (70, 240),
     ('DUS', 'MAD'): (115, 305),
     ('DUS', 'FCO'): (115, 305),
     ('DUS', 'ATH'): (130, 345),
@@ -841,6 +848,7 @@ AIRPORT_CARRIERS = {
     'LEJ': {'Ryanair', 'EasyJet', 'Wizz Air', 'Eurowings'},
     'DRS': {'Ryanair', 'EasyJet', 'Eurowings', 'Lufthansa'},
     'FKB': {'Ryanair', 'EasyJet', 'Wizz Air'},
+    'DTM': {'Eurowings', 'Wizz Air', 'Ryanair'},
     # UK regional
     'EDI': {'British Airways', 'EasyJet', 'Ryanair', 'Eurowings', 'KLM', 'Lufthansa'},
     'BHX': {'British Airways', 'Ryanair', 'EasyJet', 'Wizz Air', 'Turkish Airlines', 'KLM'},
@@ -1058,12 +1066,13 @@ def _estimate_duration(origin, destination, stops):
     return base + stops * 2
 
 _FEATURED_ROUTE_DEFS = [
+    # one per region, so the home page shows the whole network
+    {'origin': 'FRA', 'destination': 'JFK', 'label': 'Frankfurt → New York'},
+    {'origin': 'DUS', 'destination': 'BCN', 'label': 'Düsseldorf → Barcelona'},
+    {'origin': 'LHR', 'destination': 'DXB', 'label': 'London → Dubai'},
+    {'origin': 'CDG', 'destination': 'SIN', 'label': 'Paris → Singapore'},
     {'origin': 'LOS', 'destination': 'LHR', 'label': 'Lagos → London'},
-    {'origin': 'LOS', 'destination': 'DXB', 'label': 'Lagos → Dubai'},
-    {'origin': 'ABV', 'destination': 'NBO', 'label': 'Abuja → Nairobi'},
-    {'origin': 'LOS', 'destination': 'JFK', 'label': 'Lagos → New York'},
-    {'origin': 'ACC', 'destination': 'ADD', 'label': 'Accra → Addis Ababa'},
-    {'origin': 'NBO', 'destination': 'JNB', 'label': 'Nairobi → Johannesburg'},
+    {'origin': 'SIN', 'destination': 'SYD', 'label': 'Singapore → Sydney'},
 ]
 
 _featured_cache = {'data': None, 'ts': 0}

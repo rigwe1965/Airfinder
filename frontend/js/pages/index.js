@@ -53,11 +53,11 @@ async function loadFeaturedRoutes(forceRefresh) {
     if (!routes.length) throw new Error('empty');
     grid.innerHTML = routes.map(r => Search.renderFeaturedRoute(r)).join('');
     if (subtitle && data.fetched_at) {
-      subtitle.textContent = `Top picks for African travelers — prices as of ${data.fetched_at} · departing ${data.search_date}`;
+      subtitle.textContent = `Popular routes worldwide — prices as of ${data.fetched_at} · departing ${data.search_date}`;
     }
   } catch {
     grid.innerHTML = '<p class="text-gray">Could not load featured routes.</p>';
-    if (subtitle) subtitle.textContent = 'Top picks for African travelers';
+    if (subtitle) subtitle.textContent = 'Popular routes worldwide';
   } finally {
     if (btn) btn.disabled = false;
   }
@@ -189,6 +189,9 @@ async function doAiSearch() {
   const query = document.getElementById('aiInput').value.trim();
   if (!query) return;
   const btn = document.getElementById('aiSearchBtn');
+  const hint = document.getElementById('aiHint');
+  const showHint = (text) => { hint.textContent = text; hint.classList.remove('hidden'); };
+  hint.classList.add('hidden');
   btn.textContent = '...'; btn.disabled = true;
   try {
     const data = await Search.aiSearch(query);
@@ -199,12 +202,13 @@ async function doAiSearch() {
         departure_date: p.departure_date, passengers: p.passengers, cabin: p.cabin,
         ai_query: query,
       });
+      if (p.return_date) params.set('return_date', p.return_date);
       window.location.href = `/results.html?${params}`;
     } else {
-      alert("Couldn't parse that query. Try: 'flight from Lagos to London next month'");
+      showHint(data.suggestion || 'Please name where you fly from and where to, for example: "Frankfurt to New York next month".');
     }
   } catch (e) {
-    alert('Search failed. Please try again.');
+    showHint('Search failed. Please try again.');
   } finally {
     btn.textContent = 'Search'; btn.disabled = false;
   }

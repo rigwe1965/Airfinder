@@ -58,14 +58,22 @@ DEFAULT_COMMISSION_PERCENT=3
 - URL param support: ?flight=XX&date=YYYY-MM-DD
 
 ## Airport Database (backend/services/mock_flights.py)
-- 191 airports with lat/lon coordinates across all regions
-- Germany: FRA, MUC, DUS, BER, HAM, STR, CGN, NUE, HAJ, LEJ, DRS, BSL, FKB
+- 192 airports with lat/lon coordinates across all regions
+- Germany: FRA, MUC, DUS, BER, HAM, STR, CGN, NUE, HAJ, LEJ, DRS, BSL, FKB, DTM
 - Nigeria: LOS, ABV, PHC, KAN, ENU
 - Full coverage: West/East/Southern/North Africa, Middle East, UK, France, Benelux,
   Switzerland, Austria, Spain, Portugal, Italy, Scandinavia, Eastern Europe, Greece,
   Americas (27), Asia (28), Oceania (6)
 - Haversine formula for accurate flight durations (not hardcoded lookup table)
 - lru_cache on _estimate_duration for performance
+
+## AI Search (backend/services/ai_search.py)
+- Rule-based, no model call. Knows every city in `AIRPORTS` (accents folded: Düsseldorf/dusseldorf, São Paulo/sao paulo) plus `_ALIASES` (NYC, München, Köln, Heathrow, ...).
+- Route in any order: "from X to Y", "X to Y", "to Y from X", "X - Y". An airport code counts only in CAPITALS and only if it is in `AIRPORTS` (the old parser read "new" as an airport).
+- Dates: ISO, "14 March", "March 14th", "24.12.", tomorrow, next Tuesday, next week/month, in N days/weeks, a month name; "for a week" sets a return date. Passengers: digits or words, "family of 4", "for 2". Cabin: "first" only as "first class".
+- When a place is missing, the API says what it understood and the home page shows that under the box (no alert).
+- Featured routes: one per region (Frankfurt, Düsseldorf, London, Paris, Lagos, Singapore). Never Africa-only: the product is sold worldwide.
+- "✈ Direct" badge = nonstop flight (`stops === 0`). It used to mean "African airline".
 
 ## Airline Routing Logic
 - 50 airlines across 6 regions, each with `longhaul: bool` flag
@@ -88,7 +96,7 @@ Every page has Flight Status link in navbar. Auth-aware: data-auth-login / data-
 attributes + hidden CSS class handled by auth.js.
 
 ## Currency
-All prices display in EUR (locale.js handles USD→EUR conversion client-side).
+Prices are stored as `*_usd` numbers and shown with a euro sign: locale.js formats them, it does **not** convert. So the AI search compares a budget ("under €800") with the stored number as typed.
 
 ## Frontend Security Conventions (CSP)
 The server sends `script-src 'self'` — **no inline `<script>` blocks, no `onclick=`/`onchange=`/`onsubmit=`
