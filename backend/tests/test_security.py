@@ -375,3 +375,10 @@ def test_database_uri_names_psycopg2_driver(monkeypatch, given, expected):
     from backend.config import _database_uri
     monkeypatch.setenv('DATABASE_URL', given)
     assert _database_uri() == expected
+
+
+def test_tab_icon_is_served(client):
+    # browsers ask for /favicon.ico on every first visit; it used to be a 404 in every demo check
+    resp = client.get('/favicon.ico')
+    assert resp.status_code == 200
+    assert resp.data[:4] == b'\x00\x00\x01\x00'  # an .ico file
