@@ -10,20 +10,20 @@ from backend.models.booking import Booking, BookingStatus, generate_reference
 
 app = create_app()
 
-DEMO_USERS = [
-    {'first_name': 'Emeka',     'last_name': 'Okafor',   'email': 'emeka.okafor@techcorp.ng',          'phone': '+2348012345678'},
-    {'first_name': 'Ngozi',     'last_name': 'Adeyemi',  'email': 'ngozi.adeyemi@techcorp.ng',         'phone': '+2348023456789'},
-    {'first_name': 'Babatunde', 'last_name': 'Ibrahim',  'email': 'b.ibrahim@globalventures.com.ng',   'phone': '+2348034567890'},
-    {'first_name': 'Chisom',    'last_name': 'Eze',      'email': 'chisom.eze@firstbankng.com',        'phone': '+2348045678901'},
-    {'first_name': 'Seun',      'last_name': 'Adeleke',  'email': 'seun.adeleke@dangote.com',          'phone': '+2348056789012'},
-    {'first_name': 'Adaeze',    'last_name': 'Okonkwo',  'email': 'a.okonkwo@zenithbank.com',          'phone': '+2348067890123'},
-    {'first_name': 'Kayode',    'last_name': 'Fashola',  'email': 'k.fashola@accessbank.com',          'phone': '+2348078901234'},
-    {'first_name': 'Blessing',  'last_name': 'Nwosu',    'email': 'blessing.nwosu@gtbank.com',         'phone': '+2348089012345'},
-    {'first_name': 'Ahmed',     'last_name': 'Abubakar', 'email': 'ahmed.abubakar@zenithbank.com',     'phone': '+2348090123456'},
-    {'first_name': 'Ifeanyi',   'last_name': 'Chukwu',   'email': 'ifeanyi.chukwu@mtn.com.ng',        'phone': '+2348001234567'},
+DEMO_USERS = [  # made-up people at made-up companies (.example addresses can never be real); the demo's login card names the first
+    {'first_name': 'Alex',     'last_name': 'Morgan',     'email': 'alex.morgan@meridian-group.example',       'phone': '+442079460101',  'nationality': 'GB'},
+    {'first_name': 'Sofia',    'last_name': 'Becker',     'email': 'sofia.becker@meridian-group.example',      'phone': '+492315550102',  'nationality': 'DE'},
+    {'first_name': 'Omar',     'last_name': 'Haddad',     'email': 'omar.haddad@meridian-group.example',       'phone': '+97145550103',   'nationality': 'AE'},
+    {'first_name': 'Priya',    'last_name': 'Sharma',     'email': 'priya.sharma@atlas-consulting.example',    'phone': '+912255550104',  'nationality': 'IN'},
+    {'first_name': 'Daniel',   'last_name': 'Okoye',      'email': 'daniel.okoye@atlas-consulting.example',    'phone': '+2348055550105', 'nationality': 'NG'},
+    {'first_name': 'Grace',    'last_name': 'Kim',        'email': 'grace.kim@atlas-consulting.example',       'phone': '+12125550106',   'nationality': 'US'},
+    {'first_name': 'Lucas',    'last_name': 'Martin',     'email': 'lucas.martin@lumen-energy.example',        'phone': '+33155550107',   'nationality': 'FR'},
+    {'first_name': 'Mei',      'last_name': 'Tanaka',     'email': 'mei.tanaka@lumen-energy.example',          'phone': '+81355550108',   'nationality': 'JP'},
+    {'first_name': 'Carlos',   'last_name': 'Mendes',     'email': 'carlos.mendes@vela-logistics.example',     'phone': '+551155550109',  'nationality': 'BR'},
+    {'first_name': 'Emma',     'last_name': 'Johansson',  'email': 'emma.johansson@vela-logistics.example',    'phone': '+46855550110',   'nationality': 'SE'},
 ]
 
-ROUTES = [  # a global mix, Europe first (the sample customers keep their accounts: the demo's login card names one)
+ROUTES = [  # a global mix, Europe first
     {'o': 'FRA', 'd': 'JFK', 'airlines': ['Lufthansa', 'United Airlines', 'Delta'],              'eco': (450,1100),  'biz': (2800,5200)},
     {'o': 'DUS', 'd': 'BCN', 'airlines': ['Eurowings', 'Iberia', 'Lufthansa'],                   'eco': (110,295),   'biz': (450,900)},
     {'o': 'MUC', 'd': 'SIN', 'airlines': ['Singapore Airlines', 'Lufthansa', 'Qatar Airways'],   'eco': (550,1200),  'biz': (3200,5800)},
@@ -57,7 +57,7 @@ def seed():
     with app.app_context():
         import bcrypt
 
-        if User.query.filter(User.email.like('%techcorp.ng')).first():
+        if User.query.filter(User.email.like('%@meridian-group.example')).first():
             print('[SEED] Demo data already seeded. Delete airfinder.db to re-seed.')
             return
 
@@ -77,6 +77,7 @@ def seed():
             users.append(u)
 
         db.session.flush()  # assign user IDs before referencing them in bookings
+        ud_by_id = {u.id: ud for u, ud in zip(users, DEMO_USERS)}
 
         statuses = STATUS_POOL[:]
         random.shuffle(statuses)
@@ -105,7 +106,7 @@ def seed():
                 'last_name': user.last_name,
                 'dob': '1985-06-15',
                 'passport': f'A{random.randint(10000000, 99999999)}',
-                'nationality': 'NG',
+                'nationality': ud_by_id[user.id]['nationality'],
             }])
 
             b = Booking(
