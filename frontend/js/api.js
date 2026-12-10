@@ -1,4 +1,5 @@
 const API_BASE = '/api';
+const AUTH_PAGE = /\/(login|register|forgot-password|reset-password|change-password)\.html$/;
 
 async function apiFetch(path, options = {}) {
   const token = localStorage.getItem('af_token');
@@ -12,6 +13,15 @@ async function apiFetch(path, options = {}) {
     // Staff password change required — redirect
     if (res.status === 403 && data.must_change_password) {
       window.location.href = '/admin/change-password.html';
+      return null;
+    }
+    // Session expired or revoked (a password change bumps the token version):
+    // clear it and go back to the right login page instead of leaving the
+    // page spinning. Login and password pages show their own errors.
+    if (res.status === 401 && token && !AUTH_PAGE.test(window.location.pathname)) {
+      const staff = window.location.pathname.startsWith('/admin/');
+      ['af_token', 'af_user', 'af_role'].forEach(k => localStorage.removeItem(k));
+      window.location.href = staff ? '/admin/login.html' : '/auth/login.html';
       return null;
     }
     throw { status: res.status, message: data.error || 'Request failed', data };
