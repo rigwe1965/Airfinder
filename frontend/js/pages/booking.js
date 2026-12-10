@@ -100,7 +100,7 @@ function renderFlightSummary() {
         <div style="font-size:1.2rem;font-weight:800;">${escapeHtml(flight.origin)} → ${escapeHtml(flight.destination)}</div>
         <div class="text-gray text-sm">${escapeHtml(flight.airline)} · ${escapeHtml(flight.flight_number)} · ${escapeHtml(flight.departure_date)}</div>
         <div class="text-gray text-sm">${flight.departure_time} → ${flight.arrival_time} · ${flight.cabin}</div>
-        ${flight.is_africa_route ? '<span class="badge badge-green mt-1">✈ Direct</span>' : ''}
+        ${flight.stops === 0 ? '<span class="badge badge-green mt-1">✈ Direct</span>' : ''}
       </div>
       <div style="text-align:right;">
         <div style="font-size:1.4rem;font-weight:900;color:var(--green);">${fmtCurrency(p.total)}</div>
@@ -144,7 +144,7 @@ function renderPassengerForms() {
           </div>
           <div class="form-group">
             <label class="form-label">Phone</label>
-            <input class="form-control pax-phone" data-pax="0" placeholder="+234 800 000 0000">
+            <input class="form-control pax-phone" data-pax="0" placeholder="+49 231 1234567">
           </div>
         </div>` : ''}
       </div>`;
